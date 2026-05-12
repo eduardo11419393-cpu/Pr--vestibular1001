@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário de Cadastro</title>
+    <style>
+   
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #eef7f6;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        height: 100vh;
+        margin: 0; /* IMPORTANTE */
+    }
+
+    .container {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        width: 350px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+        text-align: center;
+        color: #2f9e96;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        color: #2e2e2e;
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #cfd8dc;
+    }
+
+    button {
+        margin-top: 15px;
+        background-color: #4db6ac;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #2f9e96;
+    }
+
+    .pagamento-container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 350px;
+    margin: 40px auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.pagamento-container h2 {
+    color: #2f9e96;
+}
+
+.metodo {
+    display: none;
+    margin-top: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    margin-top: 15px;
+    background: #4db6ac;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2f9e96;
+}
+</style>
+</style>
+    </style>
+</head>
+<body>
+
+<div class="pagamento-container">
+    <h2>Confirmar Pagamento</h2>
+
+    <label>Escolha o método:</label>
+    <select onchange="mostrarMetodo(this.value)">
+        <option value="">Selecione</option>
+        <option value="pix">PIX</option>
+        <option value="cartao">Cartão</option>
+    </select>
+
+    <!-- PIX -->
+    <div id="pix" class="metodo">
+        <h3>Pagamento via PIX</h3>
+        <p>Escaneie o QR Code abaixo:</p>
+        <img src="qrcode-exemplo.png" alt="QR Code PIX" width="200">
+        <p>Ou copie a chave: <strong>email@pix.com</strong></p>
+    </div>
+
+    <!-- CARTÃO -->
+    <div id="cartao" class="metodo">
+        <h3>Pagamento com Cartão</h3>
+
+        <input type="text" placeholder="Nome no cartão">
+        <input type="text" placeholder="Número do cartão">
+        <input type="text" placeholder="Validade (MM/AA)">
+        <input type="text" placeholder="CVV">
+
+        <select>
+            <option>Crédito</option>
+            <option>Débito</option>
+        </select>
+    </div>
+
+    <button>Pagar Agora</button>
+</div>
+
+<script>
+function mostrarMetodo(tipo) {
+    document.getElementById("pix").style.display = "none";
+    document.getElementById("cartao").style.display = "none";
+
+    if(tipo) {
+        document.getElementById(tipo).style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

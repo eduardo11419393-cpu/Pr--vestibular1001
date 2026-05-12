@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto Pré-vestibular</title>
+<link rel="icon" type="icon" href="https://i.ibb.co/BRDHpJR/Whats-App-Image-2026-05-12-at-08-41-41.jpg">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    line-height:1.6;
+    color:#2e2e2e;
+    background:#eef7f6;
+}
+
+/* SEÇÕES */
+section{
+    padding:60px 20px;
+    text-align:center;
+}
+
+/* HEADER */
+header{
+    background:#4db6ac;
+    color:white;
+    padding:15px 20px;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* HERO */
+#hero{
+    background:
+    linear-gradient(rgba(77,182,172,0.7), rgba(47,158,150,0.7)),
+    url('banner.jpg') center/cover;
+
+    color:white;
+    padding:100px 20px;
+}
+
+#hero h2{
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+/* BOTÕES */
+.btn{
+    display:inline-block;
+    background:#22857e;
+    color:white;
+    padding:12px 25px;
+    margin-top:15px;
+    text-decoration:none;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#267f79;
+}
+
+/* CURSOS */
+#cursos{
+    background:#f1f7f6;
+}
+
+#cursos h2{
+    margin-bottom:40px;
+    color:#2f9e96;
+    font-size:32px;
+}
+
+/* CONTAINER */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+/* CARD */
+.curso{
+    background:#ffffff;
+    padding:20px;
+    width:250px;
+    height:300px;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    perspective:1000px;
+}
+
+.card{
+    width:100%;
+    height:100%;
+    position:relative;
+    transition:transform 0.8s;
+    transform-style:preserve-3d;
+}
+
+.curso.ativo .card{
+    transform:rotateY(180deg);
+}
+
+.face{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.08);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.face h3{
+    margin-bottom:10px;
+    color:#2f9e96;
+}
+
+.verso{
+    transform:rotateY(180deg);
+    background:#a8dad7;
+}
+
+/* IMAGEM CENTRAL */
+.imagem-centro{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.imagem-centro img{
+    width:420px;
+    max-width:100%;
+    border-radius:14px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.18);
+}
+
+/* BENEFÍCIOS */
+#beneficios p{
+    max-width:900px;
+    margin:auto;
+}
+
+/* DEPOIMENTOS */
+blockquote{
+    max-width:700px;
+    margin:20px auto;
+    font-style:italic;
+}
+
+/* CTA */
+#cta{
+    background:#2f9e96;
+    color:white;
+}
+
+/* FORMULÁRIO */
+form{
+    max-width:400px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+input, select, button{
+    padding:10px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#4db6ac;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2f9e96;
+}
+
+/* FOOTER */
+footer{
+    background:#2e2e2e;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+/* RESPONSIVO */
+@media(max-width:900px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .imagem-centro img{
+        width:300px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <nav>
+        <h1>Projeto Pré-vestibular</h1>
+
+        <ul>
+            <li><a href="#cursos">Cursos</a></li>
+            <li><a href="#beneficios">Diferenciais</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+
+    <h2>Preparação completa, conquiste sua vaga no vestibular.</h2>
+
+    <p>
+        "Nem sempre rigoroso leva ao resultado.
+        O curso mais tranquilo que te levará ao sucesso."
+    </p>
+
+    <a href="#cursos" class="btn">Ver Cursos</a>
+
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+
+    <h2>Sobre o Curso</h2>
+
+    <p>
+        Nós, do Projeto Pré-vestibular, temos o melhor curso
+        de pré-vestibular misturando qualidade e aprendizado.
+    </p>
+
+    <p>
+        Nossos professores possuem metodologias modernas
+        para facilitar sua aprovação.
+    </p>
+
+</section>
+
+<!-- CURSOS -->
+<section id="cursos">
+
+    <h2>Nossos Cursos</h2>
+
+    <div class="container">
+
+        <!-- CARD 1 -->
+        <div class="curso">
+
+            <div class="card">
+
+                <!-- FRENTE -->
+                <div class="face">
+
+                    <h3>Linguagens</h3>
+
+                    <p>Curso completo de linguagens.</p>
+
+                    <a href="#" class="btn" onclick="virar(event, this)">
+                        Saiba mais
+                    </a>
+
+                </div>
+
+                <!-- VERSO -->
+                <div class="face verso">
+
+                    <h3>Detalhes</h3>
+
+                    <p>
+                        Curso focado em ENEM, redação,
+                        gramática e interpretação.
+                    </p>
+
+                    <p><strong>Duração:</strong> 8 meses</p>
+
+                    <p><strong>Preço:</strong> R$ 249,99</p>
+
+                    <a href="#" class="btn" onclick="voltar(event, this)">
+                        Voltar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- IMAGEM CENTRAL -->
+        <div class="imagem-centro">
+
+            <img
+            src="https://www.liceutec.com.br/wp-content/uploads/2019/05/PreVestibular-1024x702.png"
+            alt="Pré-vestibular">
+
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="curso">
+
+            <div class="card">
+
+                <!-- FRENTE -->
+                <div class="face">
+
+                    <h3>Exatas</h3>
+
+                    <p>Curso focado em matemática e física.</p>
+
+                    <a href="#" class="btn" onclick="virar(event, this)">
+                        Saiba mais
+                    </a>
+
+                </div>
+
+                <!-- VERSO -->
+                <div class="face verso">
+
+                    <h3>Detalhes</h3>
+
+                    <p>
+                        Aprenda matemática, física e
+                        raciocínio lógico para vestibulares.
+                    </p>
+
+                    <p><strong>Duração:</strong> 8 meses</p>
+
+                    <p><strong>Preço:</strong> R$ 249,99</p>
+
+                    <a href="#" class="btn" onclick="voltar(event, this)">
+                        Voltar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BENEFÍCIOS -->
+<section id="beneficios">
+
+    <h2>Por que escolher nosso curso?</h2>
+
+    <p>
+        Esse curso ajuda você a conquistar seus objetivos,
+        garantindo preparação para vestibulares e ENEM.
+    </p>
+
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+
+    <h2>Depoimentos</h2>
+
+    <blockquote>
+        "Os professores fizeram a diferença. Passei!"
+        <br>
+        <strong>- Mariana, Medicina UFMG</strong>
+    </blockquote>
+
+    <blockquote>
+        "Material direto e simulados iguais à prova."
+        <br>
+        <strong>- Júlia, Engenharia UFMG</strong>
+    </blockquote>
+
+</section>
+
+<!-- CTA -->
+<section id="cta">
+
+    <h2>Garanta sua vaga agora!</h2>
+
+    <a href="pagina de inscrição index.html" class="btn">Inscreva-se</a>
+
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+
+    <h2>Fale Conosco</h2>
+
+    <form>
+
+        <input type="text" placeholder="Nome" required>
+
+        <input type="email" placeholder="Email" required>
+
+        <input type="tel" placeholder="Telefone">
+
+        <select>
+            <option>Curso de Linguagens</option>
+            <option>Curso de Exatas</option>
+        </select>
+
+        <button type="submit">Enviar</button>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        &copy; 2026 Projeto Pré-vestibular
+        - Todos os direitos reservados
+    </p>
+
+</footer>
+
+<!-- SCRIPT -->
+<script>
+
+function virar(e, el){
+    e.preventDefault();
+    el.closest(".curso").classList.add("ativo");
+}
+
+function voltar(e, el){
+    e.preventDefault();
+    el.closest(".curso").classList.remove("ativo");
+}
+
+</script>
+
+</body>
+</html>
